@@ -15,6 +15,7 @@ defineProps({
         v-for="tx in transactions"
         :key="tx.id"
         :transaction="tx"
+        :show-category="false"
       />
     </ul>
   </section>
