@@ -4,6 +4,7 @@ import SummaryCards from "./components/SummaryCards.vue";
 import TransactionList from "./components/TransactionList.vue";
 import { summarize } from "./utils/transactions.js";
 import AddExpenseForm from "./components/AddExpenseForm.vue";
+import CategoryFilter from "./components/CategoryFilter.vue";
 
 const transactions = ref([
   { id: 1, note: "Salary", category: "Income", type: "income", amountCents: 30000 },
@@ -25,5 +26,10 @@ const summary = computed(() => summarize(transactions.value));
     <SummaryCards :summary="summary" />
     <AddExpenseForm @add="(data) => console.log(data)" />
     <TransactionList :transactions="transactions" />
+
+    <CategoryFilter
+      :categories="['Income', 'Food', 'Transport', 'Study']"
+      @change="(c) => console.log(c)"
+    />
   </main>
 </template>
