@@ -2,10 +2,21 @@
 import { ref, computed } from "vue";
 import SummaryCards from "./components/SummaryCards.vue";
 import TransactionList from "./components/TransactionList.vue";
-import { summarize, removeTransaction } from "./utils/transactions.js";
+import { summarize, removeTransaction, addTransaction } from "./utils/transactions.js";
 function handleDelete(id) {
   transactions.value = removeTransaction(transactions.value, id);
 }
+function handleAdd(data) {
+    const tx = {
+      id: Date.now(),
+      note: data.note,
+      category: data.category,
+      type: "expense",
+      amountCents: data.amountCents,
+    };
+
+    transactions.value = addTransaction(transactions.value, tx);
+  }
 import AddExpenseForm from "./components/AddExpenseForm.vue";
 import CategoryFilter from "./components/CategoryFilter.vue";
 
@@ -27,7 +38,7 @@ const summary = computed(() => summarize(transactions.value));
 
   <main class="mx-auto max-w-3xl p-5">
     <SummaryCards :summary="summary" />
-    <AddExpenseForm @add="(data) => console.log(data)" />
+    <AddExpenseForm @add="handleAdd" />
     <TransactionList
       :transactions="transactions"
       @delete="handleDelete"
