@@ -7,7 +7,7 @@ defineProps({
 </script>
 
 <template>
-  <li class="mb-2 flex items-center justify-between gap-3 border-2 border-black bg-white px-4 py-3">
+  <li :class="transaction.amountCents > 10000 ? 'border-4 bg-yellow-100' : ''" class="mb-2 flex items-center justify-between gap-3 border-2 border-black bg-white px-4 py-3">
     <span class="flex-1 font-semibold">{{ transaction.note }}</span>
 
     <span class="text-sm text-neutral-600">
