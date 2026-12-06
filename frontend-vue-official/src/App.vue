@@ -3,6 +3,7 @@ import { ref, computed } from "vue";
 import SummaryCards from "./components/SummaryCards.vue";
 import TransactionList from "./components/TransactionList.vue";
 import { summarize } from "./utils/transactions.js";
+import AddExpenseForm from "./components/AddExpenseForm.vue";
 
 const transactions = ref([
   { id: 1, note: "Salary", category: "Income", type: "income", amountCents: 30000 },
@@ -22,6 +23,7 @@ const summary = computed(() => summarize(transactions.value));
 
   <main class="mx-auto max-w-3xl p-5">
     <SummaryCards :summary="summary" />
+    <AddExpenseForm @add="(data) => console.log(data)" />
     <TransactionList :transactions="transactions" />
   </main>
 </template>
