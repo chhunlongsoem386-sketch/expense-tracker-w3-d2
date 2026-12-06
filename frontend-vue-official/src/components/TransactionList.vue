@@ -1,5 +1,6 @@
 <script setup>
 import TransactionItem from "./TransactionItem.vue";
+const emit = defineEmits(["delete"]);
 
 defineProps({
   transactions: { type: Array, required: true },
@@ -16,6 +17,7 @@ defineProps({
         :key="tx.id"
         :transaction="tx"
         :show-category="false"
+        @delete="(id) => emit('delete', id)"
       />
     </ul>
   </section>

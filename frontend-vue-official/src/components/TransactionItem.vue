@@ -1,5 +1,6 @@
 <script setup>
 import { formatMoney } from "../utils/money.js";
+const emit = defineEmits(["delete"]);
 
 defineProps({
   transaction: { type: Object, required: true },
@@ -21,5 +22,13 @@ defineProps({
     >
       {{ transaction.type === "income" ? "+" : "-" }}{{ formatMoney(transaction.amountCents) }}
     </span>
+    
+    <button
+      class="border-2 border-black px-2 py-1 text-sm hover:bg-neutral-100"
+      type="button"
+      @click="emit('delete', transaction.id)"
+    >
+      Delete
+    </button>
   </li>
 </template>
