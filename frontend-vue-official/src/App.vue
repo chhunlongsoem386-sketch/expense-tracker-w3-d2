@@ -1,8 +1,24 @@
 <script setup>
-import { ref, computed } from "vue";
+import { ref, computed, onMounted } from "vue";
 import SummaryCards from "./components/SummaryCards.vue";
 import TransactionList from "./components/TransactionList.vue";
 import { summarize, removeTransaction, addTransaction } from "./utils/transactions.js";
+async function loadTransactions() {
+  const res = await fetch("/transactions.json");
+
+  if (!res.ok) {
+    throw new Error("Could not load transactions (status " + res.status + ")");
+  }
+
+  return await res.json();
+}
+onMounted(async () => {
+  try {
+    transactions.value = await loadTransactions();
+  } catch (error) {
+    loadError.value = error.message;
+  }
+});
 function handleDelete(id) {
   transactions.value = removeTransaction(transactions.value, id);
 }
@@ -20,12 +36,8 @@ function handleAdd(data) {
 import AddExpenseForm from "./components/AddExpenseForm.vue";
 import CategoryFilter from "./components/CategoryFilter.vue";
 
-const transactions = ref([
-  { id: 1, note: "Salary", category: "Income", type: "income", amountCents: 30000 },
-  { id: 2, note: "Lunch", category: "Food", type: "expense", amountCents: 450 },
-  { id: 3, note: "Bus", category: "Transport", type: "expense", amountCents: 150 },
-  { id: 4, note: "Notebook", category: "Study", type: "expense", amountCents: 300 },
-]);
+const transactions = ref([]);
+const loadError = ref("");
 
 const summary = computed(() => summarize(transactions.value));
 </script>
@@ -37,6 +49,12 @@ const summary = computed(() => summarize(transactions.value));
   </header>
 
   <main class="mx-auto max-w-3xl p-5">
+    <p
+      v-if="loadError"
+      class="mb-4 border-2 border-black bg-red-100 p-3 font-semibold text-red-700"
+    >
+      {{ loadError }}
+    </p>
     <SummaryCards :summary="summary" />
     <AddExpenseForm @add="handleAdd" />
     <TransactionList
