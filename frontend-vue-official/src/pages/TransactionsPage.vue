@@ -4,8 +4,8 @@ import { useRoute, useRouter } from "vue-router";
 
 import CategoryFilter from "../components/CategoryFilter.vue";
 import TransactionList from "../components/TransactionList.vue";
-import { filterByCategory } from "../utils/transactions.js";
 import { loadTransactions } from "../utils/loadTransactions.js";
+import { filterByCategory, removeTransaction } from "../utils/transactions.js";
 
 const route = useRoute();
 const router = useRouter();
@@ -33,6 +33,11 @@ function changeCategory(category) {
     query: category === "All" ? {} : { category: category },
   });
 }
+
+function handleDelete(id) {
+  transactions.value = removeTransaction(transactions.value, id);
+}
+
 </script>
 
 <template>
@@ -45,6 +50,9 @@ function changeCategory(category) {
       @change="changeCategory"
     />
 
-    <TransactionList :transactions="visible" />
+    <TransactionList
+    :transactions="visible"
+    @delete="handleDelete"
+  />
   </section>
 </template>
