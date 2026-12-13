@@ -1,31 +1,29 @@
 <script setup>
-const props = defineProps({
-    categories: {
+defineProps({
+  categories: {
     type: Array,
     required: true,
-    validator: (value) =>
-      Array.isArray(value) &&
-      value.every((category) => typeof category === "string"),
+  },
+  selected: {
+    type: String,
+    default: "All",
   },
 });
 
 const emit = defineEmits(["change"]);
-
-function emitSelection(event) {
-  emit("change", event.target.value);
-}
 </script>
 
 <template>
-  <label class="flex flex-col gap-1 font-medium">
-    Category
+  <label class="mb-4 flex items-center gap-2">
+    <span class="font-semibold">Category</span>
+
     <select
-      class="border-2 border-black bg-white px-3 py-2"
-      value="All"
-      @change="emitSelection"
+      class="border-2 border-black bg-white p-2"
+      :value="selected"
+      @change="emit('change', $event.target.value)"
     >
-      <option value="All">All</option>
-      <option v-for="category in props.categories" :key="category" :value="category">
+      <option>All</option>
+      <option v-for="category in categories" :key="category">
         {{ category }}
       </option>
     </select>
